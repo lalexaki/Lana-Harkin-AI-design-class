@@ -1,5 +1,5 @@
 import {initialState,reduceGame,dreams,isExploring,canDiscover} from './state.mjs';
-import {createWorld} from './world.js?v=week3';
+import {createWorld} from './world.js?v=reference-sky';
 import {discoveries} from './refinements.js';
 const refined = document.body.hasAttribute('data-refined');
 import {DreamAudio} from './audio.js';

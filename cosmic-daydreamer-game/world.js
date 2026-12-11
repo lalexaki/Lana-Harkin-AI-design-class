@@ -16,14 +16,14 @@ function flower(parent,x,z,color,scale=1){const f=new T.Group();f.position.set(x
 function cloud(parent){const g=new T.Group();parent.add(g);const m=mat(0xe1dff3);[[-1,0,0,1.2,.6,.7],[0,.25,0,1.1,.85,.8],[1.05,.05,0,.9,.6,.7],[.1,-.15,.4,1.7,.35,.6]].forEach(a=>orb(g,m,...a));return g;}
 function arch(parent,x,z,color=C.pink,scale=1){const g=new T.Group();g.position.set(x,.55,z);g.scale.setScalar(scale);parent.add(g);const m=mat(color,color,.13);mesh(new T.CylinderGeometry(.15,.2,2.5,12),m,g,-1.15,1.25,0);mesh(new T.CylinderGeometry(.15,.2,2.5,12),m,g,1.15,1.25,0);const crown=mesh(new T.TorusGeometry(1.15,.16,10,36,Math.PI),m,g,0,2.5,0);return g;}
 export function createWorld(container, { refined = false } = {}){
- const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;container.append(renderer.domElement);
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:refined,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;container.append(renderer.domElement);
  const scene=new T.Scene();scene.fog=new T.FogExp2(0x777eac,.006);
  const camera=new T.PerspectiveCamera(42,1,.1,180);camera.position.set(19,23,29);camera.lookAt(0,.5,0);
 
  scene.add(new T.HemisphereLight(0xc7e4dc,0x153e50,1.15));const sunlight=new T.DirectionalLight(0xffe3a4,2.3);sunlight.position.set(-12,22,8);sunlight.castShadow=true;sunlight.shadow.mapSize.set(1024,1024);Object.assign(sunlight.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:1,far:60});sunlight.shadow.bias=-.001;scene.add(sunlight);const rim=new T.DirectionalLight(0x9ce5ff,1.2);rim.position.set(8,5,-14);scene.add(rim);
  const universe=new T.Group(),planet=new T.Group(),dream=new T.Group();scene.add(universe,planet,dream);dream.visible=false;
  const woodland=makeWoodland(planet,scene);
- const cosmos=createCosmos(scene,camera);
+ const cosmos=refined ? null : createCosmos(scene,camera);
  const soil=woodland.rock,grass=woodland.ground,awakeGrass=new T.Color(0xe4edb6);
  mesh(new T.CylinderGeometry(12.05,11.5,.45,96),grass,planet,0,.345,0).receiveShadow=true;
  mesh(new T.SphereGeometry(1,48,24,0,Math.PI*2,Math.PI/2,Math.PI/2),soil,planet,0,.55,0,12.05,6.8,12.05);
@@ -69,7 +69,7 @@ export function createWorld(container, { refined = false } = {}){
  let elapsed=0,rewardClock=0,lastRealm='planet',moving=false,ambient='',ambientEnd=0;const target=new T.Vector3();const pickPlane=new T.Plane(new T.Vector3(0,1,0),-.6),raycaster=new T.Raycaster();
  function resize(){const w=container.clientWidth,h=container.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;const distance=w/h<.8?1.48:w/h<1.2?1.2:1;camera.position.set(19*distance,23*distance,29*distance);camera.lookAt(0,0,0);camera.updateProjectionMatrix();}
  new ResizeObserver(resize).observe(container);resize();
- function setRealm(realm){if(realm===lastRealm)return;lastRealm=realm;planet.visible=realm==='planet';dream.visible=realm==='dream';nova.position.set(0,.6,realm==='dream'?4: -5.8);scene.fog.color.set(realm==='dream'?0xc4a3c6:0x9695c8);}
+ function setRealm(realm){if(realm===lastRealm)return;lastRealm=realm;if(refined)container.dataset.realm=realm;planet.visible=realm==='planet';dream.visible=realm==='dream';nova.position.set(0,.6,realm==='dream'?4: -5.8);scene.fog.color.set(realm==='dream'?0xc4a3c6:0x9695c8);}
  function reset(){lastRealm='dream';setRealm('planet');nova.position.set(0,.6,6);bloom.creature.scale.setScalar(1.1);elapsed=0;rewardClock=0;ambient='';ambientEnd=0;}
  function update(s,dt,settings,rewardDt=dt){
   rewardClock+=rewardDt;
@@ -86,7 +86,7 @@ export function createWorld(container, { refined = false } = {}){
   for(let i=0;i<flora.length;i++){flora[i].rotation.z=Math.sin(t*.9+i)*.035;flora[i].scale.y=.3+(i%7)/12+awaken*.45;}
   shadow.position.set(nova.position.x,.59,nova.position.z);nova.position.y=.6+(moving&&!settings.reduced?Math.abs(Math.sin(t*8))*.07:0);feet.forEach((f,i)=>f.position.z=.06+(moving?Math.sin(t*8+i*Math.PI)*.15:0));arms.forEach((f,i)=>f.rotation.x=moving?Math.sin(t*8+i*Math.PI)*.25:0);
   secondMoon.visible=ambient==='moon'&&elapsed<ambientEnd;rain.visible=(ambient==='rain'&&elapsed<ambientEnd||count===5)&&!settings.reduced;if(rain.visible){const arr=rain.geometry.attributes.position.array;for(let i=1;i<arr.length;i+=3)arr[i]=(arr[i]+dt*.8)%12;rain.geometry.attributes.position.needsUpdate=true;}
-  if(ambient==='ocean'&&elapsed<ambientEnd)grass.color.lerp(new T.Color(0x8acbd6),.6);cosmos.update(elapsed,settings.reduced);woodland.update(elapsed,settings.reduced);
+  if(ambient==='ocean'&&elapsed<ambientEnd)grass.color.lerp(new T.Color(0x8acbd6),.6);cosmos?.update(elapsed,settings.reduced);woodland.update(elapsed,settings.reduced);
   updateRefinements?.(s, rewardClock, settings.reduced);
   renderer.render(scene,camera);
  }
