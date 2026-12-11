@@ -1,3 +1,4 @@
-﻿[data-refined] #world {
-  background: #100e2c url("gold-nebula.png") center / cover no-repeat;
+[data-refined] #world {
+  background: #100e2c url("gold-nebula-hd.webp") center / cover no-repeat;
 }
+[data-refined] .overlay { backdrop-filter: none; }
