@@ -1,10 +1,3 @@
 ﻿[data-refined] #world {
-  background: #070513 url("galaxy-wide.webp") center / cover no-repeat;
-}
-@media (orientation: portrait) {
-  [data-refined] #world { background-image: url("galaxy-portrait.webp"); }
-}
-[data-refined] #world[data-realm="dream"] {
-  background-image: url("galaxy-dream.webp");
-  background-position: 68% center;
+  background: #100e2c url("gold-nebula.png") center / cover no-repeat;
 }
