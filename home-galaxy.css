@@ -1,4 +1,4 @@
-﻿.portfolio-theme {
+.portfolio-theme {
   --paper: #0b1017;
   --ink: #fff9ee;
   --muted: #d0e2e9;
@@ -61,35 +61,12 @@
   font-size: clamp(2.6rem, 8.6vw, 8.1rem);
   color: #fffaf3;
 }
-.title-sky {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  font-family: Georgia, serif;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.title-orbit {
-  position: absolute;
-  top: -32%;
-  right: 4%;
-  width: 31%;
-  height: 135%;
-  border: 1px solid #fff2d6b0;
-  border-radius: 50%;
-  transform: rotate(-19deg);
-  box-shadow: 0 0 12px #08101866;
-}
-.title-star {
-  position: absolute;
-  color: #fff4d7;
-  line-height: 1;
-  font-size: .25em;
-  text-shadow: 0 0 .4em #ffd899, 0 1px 4px #081018;
-}
-.title-star-one { right: 9%; top: -41%; }
-.title-star-two { right: 3%; top: 18%; font-size: .16em; }
-.title-star-three { right: 31%; bottom: -.18em; font-size: .19em; }
+
+
+
+
+
+
 .portfolio-theme .hero-bottom { color: #fff5e2; }
 .portfolio-theme .selected, .portfolio-theme footer {
   position: relative;
@@ -108,23 +85,121 @@
   .portfolio-theme::before { background-position: center, 56% center; }
   .portfolio-theme .hero { min-height: 475px; }
   .title-main { max-width: 8ch; font-size: clamp(3rem, 12vw, 5rem); line-height: .92; }
-  .title-orbit { right: -3%; top: -9%; width: 51%; height: 65%; }
-  .title-star-one { right: 2%; top: -13%; }
-  .title-star-two { right: -4%; top: 22%; }
-  .title-star-three { right: 42%; bottom: 45%; }
+
+
+
+
 }
-.title-sky::before {
-  content: "";
-  position: absolute;
-  left: 12%;
-  top: -39%;
-  width: .9em;
-  aspect-ratio: 1;
-  background: repeating-conic-gradient(from 7deg, #fff2d696 0deg 1deg, transparent 1deg 15deg);
-  mask-image: radial-gradient(circle, transparent 36%, #000 37% 49%, transparent 50%);
-  transform: rotate(-13deg);
-}
+
 @media (max-width: 600px) {
   .title-main { font-size: clamp(2.45rem, 11vw, 4.25rem); }
-  .title-sky::before { left: 10%; top: -13%; }
+
 }
+.portfolio-theme {
+  --celestial-serif: "Bodoni MT", Didot, Baskerville, "Times New Roman", serif;
+  --celestial-label: system-ui, sans-serif;
+  font-family: var(--celestial-label);
+}
+.portfolio-theme :is(h1, h2, h3, .wordmark, .drawing-note) {
+  font-family: var(--celestial-serif);
+}
+.portfolio-theme :is(.eyebrow, nav, .hero-bottom, .play-tools, .play-top > span, .section-heading > span, footer p) {
+  font-family: var(--celestial-label);
+  letter-spacing: .065em;
+}
+.portfolio-theme :is(.site-header, footer) .wordmark { font-weight: 400; letter-spacing: -.02em; }
+.portfolio-theme .title-main { display: inline; }
+.title-word { position: relative; display: inline-block; white-space: nowrap; }
+.letter-constellation {
+  position: absolute;
+  top: -.32em;
+  left: 12%;
+  width: 1em;
+  height: 1.38em;
+  color: #fffaf3;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #182132);
+}
+.title-portfolio .letter-constellation:first-of-type { left: 22%; top: -.21em; transform: rotate(16deg); }
+.title-portfolio .letter-constellation:last-of-type { left: auto; right: -.08em; top: -.18em; transform: rotate(-24deg); }
+.letter-constellation::before,
+.letter-constellation::after {
+  content: "";
+  position: absolute;
+  inset: 6% 4% 12%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transform: rotate(32deg) scaleX(.65);
+  opacity: .82;
+}
+.letter-constellation::after {
+  inset: 50% 0 12%;
+  transform: rotate(-26deg) scaleX(.83);
+}
+.letter-constellation i {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--length);
+  height: 1px;
+  background: currentColor;
+  transform: rotate(var(--angle));
+  transform-origin: left center;
+}
+.letter-constellation i::before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: .055em;
+  height: .055em;
+  top: 50%;
+  left: 0;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 .08em #fffaf3;
+}
+.letter-constellation i:nth-child(1) { --x: 9%; --y: 22%; --length: .43em; --angle: 40deg; }
+.letter-constellation i:nth-child(2) { --x: 42%; --y: 42%; --length: .53em; --angle: -54deg; }
+.letter-constellation i:nth-child(3) { --x: 73%; --y: 11%; --length: .71em; --angle: 83deg; }
+.letter-constellation i:nth-child(4) { --x: 81%; --y: 62%; --length: .45em; --angle: 138deg; }
+.letter-constellation i:nth-child(5) { --x: 47%; --y: 84%; --length: .57em; --angle: -95deg; }
+.letter-constellation i:nth-child(odd)::after {
+  content: "✧";
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  font: normal .15em/1 Georgia, serif;
+  rotate: calc(-1 * var(--angle));
+}
+.portfolio-theme .play-top {
+  background: #101926f2;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.portfolio-theme .play-top h2 { color: var(--ink); }
+.portfolio-theme :is(.play-top h2, .section-heading h2) {
+  font-size: clamp(1.35rem, 3.5vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+.portfolio-theme :is(.play-top h2, .section-heading h2, .card-label h3)::before {
+  content: "✧" / "";
+  display: inline-block;
+  margin-right: .5em;
+  color: var(--red);
+  font: .54em/1 Georgia, serif;
+  vertical-align: .19em;
+}
+.portfolio-theme .card-label h3 { font-weight: 400; line-height: 1.12; }
+.portfolio-theme .card-label h3 em { color: var(--red); }
+.portfolio-theme .drawing-note { letter-spacing: -.035em; }
+@media (max-width: 600px) {
+  .portfolio-theme .title-main { display: block; max-width: none; line-height: 1.05; }
+  .title-word { display: table; }
+  .title-word + .title-word { margin-top: .13em; }
+  .portfolio-theme .play-top > span { text-align: right; }
+}
+
+.portfolio-theme .play-top { gap: .85rem; }
