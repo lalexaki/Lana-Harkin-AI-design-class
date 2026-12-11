@@ -1,0 +1,81 @@
+.dream-weeks {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .3rem;
+  padding: .6rem clamp(.7rem, 4vw, 3rem);
+  background: #1a203b;
+  border-bottom: 1px solid #d0c2ed36;
+  color: #eee8f9;
+  font: 600 .84rem/1.35 system-ui, sans-serif;
+}
+.dream-weeks a {
+  min-width: 0;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .6rem;
+  border-radius: .55rem;
+  text-decoration: none;
+}
+.dream-weeks a:hover, .dream-weeks a[aria-current] { background: #bca6ea28; color: #fff5db; }
+.dream-weeks a:focus-visible, .journey-page a:focus-visible { outline: 2px solid #b9f3e7; outline-offset: 2px; }
+.dream-weeks a span {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid #d8c6f578;
+  border-radius: 50%;
+  color: #f4dcb6;
+  font-size: .72rem;
+}
+.dream-weeks [aria-current] span { background: #f2d7b2; color: #2b2540; }
+@media (max-width: 620px) {
+  .dream-weeks { padding-inline: .55rem; }
+  .dream-weeks a { flex-direction: column; text-align: center; gap: .35rem; padding: .4rem .25rem; font-size: .68rem; }
+}
+[data-refined][data-phase="transition"] .overlay,
+[data-refined][data-phase="complete"] .overlay { backdrop-filter: none; background: #171d3933; }
+#discovery-summary {
+  border-left: 2px solid #f2d7b2;
+  background: #f2d7b218;
+  padding: .6rem .8rem;
+  color: #fff1d7;
+  font-size: .8rem;
+}
+.journey-page {
+  margin: 0;
+  color: #f8edf4;
+  background: radial-gradient(ellipse at 86% 22%, #433463, transparent 57%), #171d36;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+.journey-page * { box-sizing: border-box; }
+.journey-page a { color: #c6f0e4; text-underline-offset: .22em; }
+.journey-header { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 5vw, 5rem); }
+.journey-header span { color: #f8d9bc; }
+.journey-main { width: min(71rem, calc(100% - 2rem)); margin: auto; }
+.journey-hero { display: grid; grid-template-columns: 1fr .92fr; align-items: center; gap: clamp(1.5rem, 5vw, 4rem); padding-block: clamp(2.5rem, 7vw, 5.5rem); }
+.journey-hero h1 { font: 400 clamp(2.2rem, 5.3vw, 4.9rem)/1.02 Georgia, serif; margin: 0; color: #fff0d8; }
+.journey-hero img { width: 100%; display: block; border: 1px solid #dcc9f04f; border-radius: 1.25rem; }
+.journey-hero .journey-action { display: inline-block; border-radius: 3rem; background: #f8d9bc; color: #28223d; padding: .75rem 1.2rem; text-decoration: none; font-weight: 700; }
+.journey-action span { margin-left: .4rem; }
+.journey-detail { font-size: .88rem; color: #d4c9e1; }
+.journey-process { padding: clamp(1.25rem, 4vw, 2.6rem); background: #202541; border: 1px solid #dcc9f04f; border-radius: 1.25rem; margin-bottom: 3rem; }
+.journey-process h2 { font: 400 clamp(1.65rem, 4vw, 2.8rem) Georgia, serif; margin: 0; color: #f8d9bc; }
+.journey-process p { max-width: 75ch; }
+.dream-rewards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 10.4rem),1fr)); gap: .65rem; margin-block: 1.3rem; }
+.dream-rewards li { border-top: 2px solid #91dccc; border-radius: .35rem; padding: .75rem; background: #171d36; }
+.dream-rewards li:nth-child(2) { border-color: #ffd28e; }
+.dream-rewards li:nth-child(3) { border-color: #f0a7cd; }
+.dream-rewards li:nth-child(4) { border-color: #ffe3a7; }
+.dream-rewards li:nth-child(5) { border-color: #ccacf5; }
+.dream-rewards strong, .dream-rewards span { display: block; }
+.dream-rewards span { font-size: .85rem; margin-top: .3rem; }
+@media (max-width: 690px) { .journey-hero { grid-template-columns: 1fr; } }
+
+.journey-preview { margin: 0; }
+.journey-preview img { height: auto; }
+.journey-preview figcaption { margin-top: .6rem; font-size: .84rem; color: #d4c9e1; }

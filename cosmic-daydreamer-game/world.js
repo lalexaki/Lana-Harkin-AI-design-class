@@ -1,3 +1,4 @@
+import {createRefinements} from './refinements.js';
 import * as T from './vendor/three.module.min.js';
 import {makeWoodland} from './woodland.js?v=combined1';
 import {createCosmos} from './cosmos.js?v=storybook2';
@@ -14,7 +15,7 @@ function disc(parent,radius,color,x,y,z,opacity=.2){const m=new T.MeshBasicMater
 function flower(parent,x,z,color,scale=1){const f=new T.Group();f.position.set(x,.55,z);f.scale.setScalar(scale);parent.add(f);const stem=mat(0x75a6aa),petal=mat(color,color,.06);mesh(new T.CylinderGeometry(.035,.055,.7,6),stem,f,0,.35,0);orb(f,stem,.17,.27,0,.24,.065,.10).rotation.z=.45;const head=new T.Group();head.position.y=.78;f.add(head);for(let j=0;j<5;j++){const a=j*Math.PI*2/5;orb(head,petal,Math.cos(a)*.2,Math.sin(a)*.2,0,.2,.16,.10).rotation.z=a;}orb(head,mat(C.gold,C.gold,.15),0,0,.08,.12);head.rotation.x=-.35;return f;}
 function cloud(parent){const g=new T.Group();parent.add(g);const m=mat(0xe1dff3);[[-1,0,0,1.2,.6,.7],[0,.25,0,1.1,.85,.8],[1.05,.05,0,.9,.6,.7],[.1,-.15,.4,1.7,.35,.6]].forEach(a=>orb(g,m,...a));return g;}
 function arch(parent,x,z,color=C.pink,scale=1){const g=new T.Group();g.position.set(x,.55,z);g.scale.setScalar(scale);parent.add(g);const m=mat(color,color,.13);mesh(new T.CylinderGeometry(.15,.2,2.5,12),m,g,-1.15,1.25,0);mesh(new T.CylinderGeometry(.15,.2,2.5,12),m,g,1.15,1.25,0);const crown=mesh(new T.TorusGeometry(1.15,.16,10,36,Math.PI),m,g,0,2.5,0);return g;}
-export function createWorld(container){
+export function createWorld(container, { refined = false } = {}){
  const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;container.append(renderer.domElement);
  const scene=new T.Scene();scene.fog=new T.FogExp2(0x777eac,.006);
  const camera=new T.PerspectiveCamera(42,1,.1,180);camera.position.set(19,23,29);camera.lookAt(0,.5,0);
@@ -64,12 +65,14 @@ export function createWorld(container){
  for(let i=0;i<25;i++){const a=rnd()*Math.PI*2,r=3+rnd()*2.6;flower(dream,Math.sin(a)*r,Math.cos(a)*r,0x9bc7ed,.6+rnd()*.7);}
  const hidden=station('hidden',2,-2,'A hidden little star');planet.remove(hidden.root);dream.add(hidden.root);hidden.creature=star(hidden.root,0,1.2,0,.7);hidden.labelHeight=2.6;for(let i=0;i<3;i++)flower(hidden.root,Math.sin(i*2)*.65,Math.cos(i*2)*.55,0x9ab7eb,1.3);hidden.ring.visible=false;
  const rainGeo=new T.BufferGeometry(),rainPositions=new Float32Array(70*3);for(let i=0;i<70;i++){rainPositions[i*3]=(rnd()-.5)*24;rainPositions[i*3+1]=rnd()*10;rainPositions[i*3+2]=(rnd()-.5)*24;}rainGeo.setAttribute('position',new T.BufferAttribute(rainPositions,3));const rain=new T.Points(rainGeo,new T.PointsMaterial({color:C.gold,size:.14,transparent:true,opacity:.8}));scene.add(rain);rain.visible=false;
- let elapsed=0,lastRealm='planet',moving=false,ambient='',ambientEnd=0;const target=new T.Vector3();const pickPlane=new T.Plane(new T.Vector3(0,1,0),-.6),raycaster=new T.Raycaster();
+ const updateRefinements = refined ? createRefinements({ planet, universe, stations, pond, grass, pathMat, sunlight, budMat, flower, star }) : null;
+ let elapsed=0,rewardClock=0,lastRealm='planet',moving=false,ambient='',ambientEnd=0;const target=new T.Vector3();const pickPlane=new T.Plane(new T.Vector3(0,1,0),-.6),raycaster=new T.Raycaster();
  function resize(){const w=container.clientWidth,h=container.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;const distance=w/h<.8?1.48:w/h<1.2?1.2:1;camera.position.set(19*distance,23*distance,29*distance);camera.lookAt(0,0,0);camera.updateProjectionMatrix();}
  new ResizeObserver(resize).observe(container);resize();
  function setRealm(realm){if(realm===lastRealm)return;lastRealm=realm;planet.visible=realm==='planet';dream.visible=realm==='dream';nova.position.set(0,.6,realm==='dream'?4: -5.8);scene.fog.color.set(realm==='dream'?0xc4a3c6:0x9695c8);}
- function reset(){lastRealm='dream';setRealm('planet');nova.position.set(0,.6,6);bloom.creature.scale.setScalar(1.1);elapsed=0;ambient='';ambientEnd=0;}
- function update(s,dt,settings){
+ function reset(){lastRealm='dream';setRealm('planet');nova.position.set(0,.6,6);bloom.creature.scale.setScalar(1.1);elapsed=0;rewardClock=0;ambient='';ambientEnd=0;}
+ function update(s,dt,settings,rewardDt=dt){
+  rewardClock+=rewardDt;
   setRealm(s.realm);if(dt>0)elapsed+=dt;const t=settings.reduced?0:elapsed,count=s.collected.length;
   const awaken=count/5;grass.color.set(0xb1c3ac).lerp(awakeGrass,awaken);soil.color.set(0xaab6a5).lerp(new T.Color(0xb4c6a7),awaken);sunlight.intensity=2.3+awaken*.35;
   for(const [id,st]of Object.entries(stations)){const revealed=s.revealed.includes(id),done=s.collected.includes(id),stage=id==='whale'?1:id==='rock'||id==='flower'?2:3;
@@ -84,6 +87,7 @@ export function createWorld(container){
   shadow.position.set(nova.position.x,.59,nova.position.z);nova.position.y=.6+(moving&&!settings.reduced?Math.abs(Math.sin(t*8))*.07:0);feet.forEach((f,i)=>f.position.z=.06+(moving?Math.sin(t*8+i*Math.PI)*.15:0));arms.forEach((f,i)=>f.rotation.x=moving?Math.sin(t*8+i*Math.PI)*.25:0);
   secondMoon.visible=ambient==='moon'&&elapsed<ambientEnd;rain.visible=(ambient==='rain'&&elapsed<ambientEnd||count===5)&&!settings.reduced;if(rain.visible){const arr=rain.geometry.attributes.position.array;for(let i=1;i<arr.length;i+=3)arr[i]=(arr[i]+dt*.8)%12;rain.geometry.attributes.position.needsUpdate=true;}
   if(ambient==='ocean'&&elapsed<ambientEnd)grass.color.lerp(new T.Color(0x8acbd6),.6);cosmos.update(elapsed,settings.reduced);woodland.update(elapsed,settings.reduced);
+  updateRefinements?.(s, rewardClock, settings.reduced);
   renderer.render(scene,camera);
  }
  function move(dx,dz,dt){const length=Math.hypot(dx,dz);moving=length>.01;if(!moving)return;const speed=3.8;const forward=new T.Vector3(-camera.position.x,0,-camera.position.z).normalize();const right=new T.Vector3(-forward.z,0,forward.x);const velocity=right.multiplyScalar(dx/Math.max(1,length)).add(forward.multiplyScalar(dz/Math.max(1,length))).multiplyScalar(speed*dt);nova.position.add(velocity);const limit=lastRealm==='dream'?5.8:10.9;if(Math.hypot(nova.position.x,nova.position.z)>limit){const len=Math.hypot(nova.position.x,nova.position.z);nova.position.x*=limit/len;nova.position.z*=limit/len;}nova.rotation.y=Math.atan2(velocity.x,velocity.z);}
