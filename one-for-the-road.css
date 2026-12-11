@@ -45,3 +45,31 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); color: #91ddd6; }
 @media (max-width: 720px) {
   .project, .reflection { grid-template-columns: minmax(0, 1fr); }
 }
+
+.process {
+  border-top: 1px dashed #ffc98488;
+  padding-block: clamp(1.5rem, 4vw, 3rem) 4rem;
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 1.5rem;
+}
+.process figure { margin: 0; background: #0d0b10; border: 1px solid #fff3de28; }
+.process img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  background: #09080a;
+}
+.references img { aspect-ratio: 4 / 3; }
+.comparison img { aspect-ratio: 1; }
+.process figcaption { padding: 1rem 1.2rem; color: #f0e4dd; line-height: 1.6; }
+.process h3 { margin: 0; color: #ffc984; }
+.process figcaption p { margin: .4rem 0 0; }
+.process .comparison-title { margin-top: clamp(2rem, 4vw, 3rem); }
+.comparison-note { max-width: 65ch; margin: 1.25rem 0 0; line-height: 1.7; color: #f0e4dd; }
+@media (max-width: 600px) {
+  .process-grid { grid-template-columns: minmax(0, 1fr); }
+}
