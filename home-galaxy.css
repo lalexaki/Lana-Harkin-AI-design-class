@@ -270,3 +270,5 @@
   .portfolio-theme .project-card,
   .portfolio-theme .project-card .round-arrow { transition: none; }
 }
+
+.portfolio-theme .cosmic-cover img { object-fit: contain; }
