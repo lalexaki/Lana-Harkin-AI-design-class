@@ -1,0 +1,161 @@
+﻿@media screen {
+  :root {
+    --paper: #f6ecd4;
+    --ink: #23243d;
+    --night: #11162e;
+    --lavender: #eee3ed;
+    --line: #61536b42;
+    --gold-leaf: #f3d8a3;
+    --light-ink: #fff3dc;
+    --panel: #211f3e;
+    --night-line: #e9ca963c;
+  }
+  body {
+    color: var(--light-ink);
+    background-color: var(--night);
+    background-image: radial-gradient(circle at 19% 23%, #eadcb788 .65px, transparent 1.1px),
+      radial-gradient(circle at 78% 69%, #d9d0ef80 .55px, transparent 1px),
+      radial-gradient(ellipse at 55% 16%, #393351 0%, transparent 63%);
+    background-size: 181px 157px, 113px 123px, auto;
+  }
+  .site-header, .dream-weeks, footer {
+    background: #13182e;
+    border-color: var(--night-line);
+  }
+  .site-header .brand { color: var(--light-ink); font-family: Georgia, serif; }
+  .site-header .brand span, .dream-weeks a span { color: var(--gold-leaf); }
+  .dream-weeks a:hover, .dream-weeks [aria-current] { background: #f3d8a323; }
+  .dream-weeks [aria-current] span { background: var(--gold-leaf); color: var(--night); }
+  :is(a, button, summary):focus-visible { outline: 2px solid #86a8ab; outline-offset: 3px; }
+  .hero {
+    isolation: isolate;
+    background: linear-gradient(100deg, #10152ce6 10%, #17193454 70%, #11162eb0),
+      url("../cosmic-daydreamer-game/gold-nebula-hd.webp") center 31% / cover no-repeat;
+    border-bottom: 1px solid var(--night-line);
+  }
+  .hero::before, .hero::after {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    color: var(--gold-leaf);
+  }
+  .hero::before {
+    content: "✧";
+    top: 8%;
+    left: 4%;
+    font: 2.2rem Georgia, serif;
+    text-shadow: 2.4rem 3.6rem 0 #f3d8a387, 5rem -1rem 0 #fff1bd72;
+  }
+  .hero::after {
+    content: "";
+    width: clamp(8rem, 31vw, 25rem);
+    aspect-ratio: 2.6 / 1;
+    border: 1px solid #f3d8a35c;
+    border-radius: 50%;
+    transform: rotate(-24deg);
+    bottom: 9%;
+    right: 1%;
+  }
+  .hero h1 {
+    font-family: Georgia, serif;
+    text-transform: uppercase;
+    font-size: clamp(2.45rem, 6.3vw, 6.65rem);
+    letter-spacing: -.055em;
+    text-shadow: 0 .05em .28em #0b101e;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold-leaf); }
+  .hero h1 span { text-transform: none; letter-spacing: .025em; }
+  .hero .eyebrow, .night .section-label, .final-section .section-label { color: var(--gold-leaf); }
+  .hero .hero-art img {
+    border: 1px solid #f3d8a365;
+    box-shadow: 0 0 0 .4rem #10152c86, 0 1.2rem 4rem #080b1d99;
+    border-radius: 1.25rem 1.25rem 1.25rem .2rem;
+  }
+  .hero .hero-art figcaption { color: #e5d6c5; }
+  .button.light { background: var(--gold-leaf); color: #22223c; }
+  .button.light:hover { background: #fff0cd; }
+  .section { position: relative; }
+  .cream, .lavender {
+    width: min(90%, 1350px);
+    margin: clamp(2rem, 4vw, 4rem) auto;
+    padding: clamp(1.25rem, 5vw, 4.75rem);
+    border: 1px solid #e9ca9673;
+    border-radius: 1.4rem .6rem 1.35rem .75rem;
+    background: radial-gradient(ellipse at 94% 5%, #dfbd7d3d, transparent 43%),
+      radial-gradient(ellipse at 3% 100%, #dcc6a64a, transparent 45%), var(--paper);
+    box-shadow: 0 1.5rem 4rem #070b2166;
+  }
+  .lavender {
+    background: radial-gradient(ellipse at 90% 5%, #e2bac253, transparent 49%), var(--lavender);
+  }
+  .cream::before, .lavender::before {
+    content: "✧";
+    position: absolute;
+    right: .65rem;
+    bottom: .3rem;
+    color: #775d353b;
+    font: 1.8rem Georgia, serif;
+    pointer-events: none;
+  }
+  .night, .final-section { background: transparent; --line: var(--night-line); }
+  .preview-wrap {
+    background: linear-gradient(135deg, #282845, #1d233e);
+    border: 1px solid var(--night-line);
+    box-shadow: 0 .85rem 2.8rem #090d21ab;
+  }
+  .preview-head { color: var(--gold-leaf); }
+  .preview-image { background: #222641; }
+  .preview-image img { object-fit: contain; }
+  .scene-tabs button[aria-pressed="true"] { background: var(--gold-leaf); color: var(--night); }
+  .storyboard article {
+    min-width: 0;
+    padding: .85rem;
+    border: 1px solid #f9e9bf8c;
+    border-radius: .85rem;
+    color: var(--ink);
+    background: linear-gradient(140deg, #fff3da, #e9d9b9);
+    box-shadow: 0 .65rem 1.2rem #090c2377;
+  }
+  .storyboard :is(p, b, .frame-top) { color: #42374a; }
+  .storyboard h3 { min-height: 0; line-height: 1.09; font-size: clamp(1.2rem, 1.85vw, 1.65rem); }
+  .storyboard img { display: block; margin-bottom: .85rem; border: 1px solid #9d815e49; }
+  .flow li { background: var(--panel); border-color: var(--night-line); }
+  .rules > * {
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 1.8rem);
+    border-radius: .8rem;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .rules h3 { color: var(--ink); }
+  .moodboard figure, .style-spec > * {
+    padding: clamp(.75rem, 2vw, 1.25rem);
+    border: 1px solid var(--night-line);
+    border-radius: .85rem;
+    background: #211f3deb;
+  }
+  .exchange > *, .plan-grid article {
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    border: 1px solid #79648843;
+    border-radius: .75rem;
+    background: #fff7e969;
+  }
+  .case-takeaway, .case-moments article { border-color: #a48962; }
+  .sources { border-color: var(--night-line); }
+  @media (max-width: 700px) {
+    .hero h1 { font-size: clamp(1.95rem, 8.65vw, 3.5rem); }
+    .hero::before { top: 2%; left: auto; right: 6%; text-shadow: none; }
+    .hero::after { display: none; }
+    .hero .hero-art { width: min(100%, 26rem); }
+    .storyboard article:last-child { max-width: none; }
+  }
+  @media (max-width: 410px) {
+    .storyboard { grid-template-columns: 1fr; }
+    .storyboard img { width: 100%; }
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .site-header nav { flex-wrap: wrap; gap: .4rem .9rem; overflow: visible; white-space: normal; }
+}
