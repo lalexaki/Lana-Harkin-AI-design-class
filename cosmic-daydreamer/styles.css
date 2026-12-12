@@ -3,3 +3,33 @@
 /* Completed Sandspiel case study. */
 .case-moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:42px 0}.case-moments article{border-top:2px solid #a291b3;padding-top:22px}.case-moments h3{font-size:27px}.case-moments p{font-size:14px}.case-moments .eyebrow{font-size:9px;color:#725d82}.case-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:45px 0}.case-gallery figure{margin:0}.case-gallery img{width:100%;height:auto;border:1px solid #d6ccd9;border-radius:7px}.case-gallery figcaption{font-size:13px;line-height:1.65;margin-top:16px}.case-gallery figcaption strong{display:block;font-size:16px;margin-bottom:8px}.case-gallery small{display:block;font-size:11px;color:#5a5669;margin-top:10px}.case-events{margin:45px 0}.case-events .event-table{table-layout:fixed;min-width:680px;font-size:13px;line-height:1.7}.case-events .event-table th:first-child{width:60px}.case-events .event-table td{padding:18px 14px}.case-events .event-table th{padding:14px}.case-events .event-table thead{background:#e8e0ed}.case-events .event-table tbody tr:nth-child(even){background:#eee9ef}.case-takeaway{border-left:3px solid #a18ab0;padding:9px 0 0 27px;max-width:900px;margin-top:35px}.case-takeaway p{font-size:16px}.case-takeaway .eyebrow{font-size:10px}.conclusion .reflection-detail{font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:720px){.case-moments,.case-gallery{grid-template-columns:1fr;gap:25px;margin:30px 0}.case-moments h3{font-size:27px}.case-gallery figcaption{font-size:13px}.case-takeaway{padding-left:20px}.case-takeaway h3{font-size:26px}.case-events .event-table{font-size:12px}}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  min-height: auto;
+}
+.hero .hero-copy { width: auto; }
+.hero .hero-art {
+  position: relative;
+  inset: auto;
+  width: min(100%, 35rem);
+  justify-self: end;
+  margin: 0;
+}
+.hero .hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: normal;
+  mask-image: none;
+  border-radius: 18px;
+}
+.hero .hero-art figcaption { margin-top: .6rem; padding: 0; }
+.hero .hero-bottom { grid-column: 1 / -1; margin-top: 0; }
+@media (max-width: 700px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero .hero-art { justify-self: center; }
+}
