@@ -272,3 +272,5 @@
 }
 
 .portfolio-theme .cosmic-cover img { object-fit: contain; }
+
+.portfolio-theme .week-one-cover img { object-position: center 25%; }
