@@ -98,3 +98,13 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); color: #91ddd6; }
 @media (max-width: 600px) {
   .comparison-three, .process .road-experiment { grid-template-columns: minmax(0, 1fr); }
 }
+
+.refinement-list {
+  max-width: 65ch;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  color: #f0e4dd;
+  line-height: 1.65;
+}
+.refinement-list li + li { margin-top: .85rem; }
+.refinement-list li::marker, .refinement-list strong { color: #ffc984; }
