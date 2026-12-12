@@ -6,15 +6,11 @@
   pointer-events: none;
 }
 #prologue { background: #11152e; }
-.journey-cover, .journey-story {
+.journey-story {
   min-height: calc(100svh - 125px);
   display: grid;
   align-items: center;
   padding: clamp(2rem, 6vw, 6rem) clamp(1.25rem, 8vw, 9rem);
-}
-.journey-cover {
-  background: linear-gradient(90deg, #0e112af0, #15163589 52%, #15163516),
-    url("gold-nebula-hd.webp") center / cover no-repeat;
 }
 .prologue-copy { max-width: 39rem; }
 .prologue-copy h1 {
@@ -54,17 +50,8 @@
   border-radius: 1.25rem;
   box-shadow: 0 24px 70px #080d265f;
 }
-.prologue-back {
-  background: transparent;
-  color: #c7e7e4;
-  border: 0;
-  padding: .25rem 0;
-  margin-bottom: .55rem;
-}
-.prologue-back:hover { text-decoration: underline; }
 .prologue-status { color: #cbc8df; font-size: .8rem; }
 @media (max-width: 690px) {
-  .journey-cover { min-height: 68svh; }
   .journey-story { grid-template-columns: 1fr; }
   .prologue-flight { grid-row: 1; max-width: 26rem; }
 }
