@@ -1,16 +1,18 @@
 'use strict';
 const scenes = [
- {name:'opening',step:'OPENING / ARRIVE',title:'A world holding its breath.',text:'Nova lands beside closed flowers. A softly glowing cloud is the first invitation to explore.',input:'Input: select “Begin wandering.” Feedback: Nova enters the glade and a cloud gains an outline.',count:0,alt:'Nova arrives on a sleeping planet, with zero of five fragments collected.'},
- {name:'notice',step:'STAGE 01 / NOTICE',title:'That cloud has a heartbeat.',text:'The cloud unfurls into a floating whale. A warm fragment appears along its trail, and the first flowers open.',input:'Input: click the cloud, then its fragment. Feedback: a soft chime and a persistent 1 / 5 counter.',count:1,alt:'A cloud transforms into a pink whale above Nova; one fragment is collected.'},
- {name:'follow',step:'STAGE 02 / FOLLOW',title:'Even the rocks are restless.',text:'A wandering rock leaves a trail. An enormous flower hides another dream. The same action now rewards reading a clue.',input:'Input: follow and inspect the rock and flower. Feedback: two fragments, visible footprints, and a path to the stars.',count:3,alt:'A walking rock leaves clues in the meadow; three fragments are collected.'},
- {name:'discover',step:'STAGE 03 / DISCOVER',title:'A doorway smaller than a dream.',text:'A dancing star yields fragment four and becomes a portal. Inside its tiny world, a familiar outline reveals the fifth fragment.',input:'Input: click the star, enter the portal, and find the outlined star within. Feedback: return to the planet at 5 / 5.',count:5,alt:'A golden star glows inside a lavender portal; five fragments are collected.'},
- {name:'ending',step:'ENDING / AWAKEN',title:'Some dreams decide to stay.',text:'The planet remembers its happiest dreams. Its sky warms, flowers bloom, and the whale becomes a permanent neighbor.',input:'Input: keep wandering, or choose “Dream again” to restart. Feedback: an unmistakable full-color ending.',count:5,alt:'Pink flowers bloom around Nova on the awakened planet.'}
+ {step:'OPENING / ARRIVE',title:'A world holding its breath.',text:'Nova lands beside closed flowers. A softly glowing cloud is the first invitation to explore.',input:'Input: select “Begin wandering.” Feedback: Nova enters the glade and a cloud gains an outline.',count:0,alt:'Nova holds a lantern beside the quiet floating island, with a rocket and moon overhead.'},
+ {step:'STAGE 01 / NOTICE',title:'That cloud has a heartbeat.',text:'The cloud unfurls into a floating whale. A warm fragment appears along its trail, and the first flowers open.',input:'Input: click the cloud, then its fragment. Feedback: a soft chime and a persistent 1 / 5 counter.',count:1,alt:'Nova watches a smiling cloud curl into spirals above a grassy ledge.'},
+ {step:'STAGE 02 / FOLLOW',title:'Even the rocks are restless.',text:'A wandering rock leaves a trail. An enormous flower hides another dream. The same action now rewards reading a clue.',input:'Input: follow and inspect the rock and flower. Feedback: two fragments, visible footprints, and a path to the stars.',count:3,alt:'A winding path passes through a gently rolling meadow with trees and pink flowers.'},
+ {step:'STAGE 03 / DISCOVER',title:'A doorway smaller than a dream.',text:'A dancing star yields fragment four and becomes a portal. Inside its tiny world, a familiar outline reveals the fifth fragment.',input:'Input: click the star, enter the portal, and find the outlined star within. Feedback: return to the planet at 5 / 5.',count:5,alt:'Nova approaches a golden doorway opening onto a crescent moon and stars.'},
+ {step:'ENDING / AWAKEN',title:'Some dreams decide to stay.',text:'The planet remembers its happiest dreams. Its sky warms, flowers bloom, and the whale becomes a permanent neighbor.',input:'Input: keep wandering, or choose “Dream again” to restart. Feedback: an unmistakable full-color ending.',count:5,alt:'A floating garden blooms under an aurora while a whale swims overhead.'}
 ];
 const sceneTabs=[...document.querySelectorAll('[data-scene]')];
 sceneTabs.forEach(button=>button.addEventListener('click',()=>{
- const s=scenes[Number(button.dataset.scene)];
- document.getElementById('scene-img').src=`assets/${s.name}.svg`;
- document.getElementById('scene-img').alt=s.alt;
+ const chapter=button.dataset.scene;
+ const s=scenes[Number(chapter)];
+ const image=document.getElementById('scene-img');
+ image.dataset.chapter=chapter;
+ image.setAttribute('aria-label',s.alt);
  ['step','title','text','input'].forEach(key=>document.getElementById(`scene-${key}`).textContent=s[key]);
  document.getElementById('count').textContent=`${s.count} / 5`;
  document.getElementById('pips').textContent=Array.from({length:5},(_,i)=>i<s.count?'●':'○').join(' ');
