@@ -1,4 +1,4 @@
-﻿import * as T from './vendor/three.module.min.js';
+import * as T from './vendor/three.module.min.js';
 
 export const discoveries = {
   whale: { title: 'The tide wakes', detail: 'Turquoise ripples spread across the pool as the whale rises into the sky.' },
@@ -30,6 +30,11 @@ export function createRefinements({ planet, universe, stations, pond, grass, pat
     ring.rotation.x = -Math.PI / 2;
     return ring;
   });
+  for (let i = 0; i < 5; i++) {
+    const angle = .45 + i * .52;
+    flower(layers.whale, -6 + 2.8 * Math.cos(angle), -2 + 2.1 * Math.sin(angle), i % 2 ? 0xd7b7f6 : 0xf8a9cd, .8);
+  }
+
   const stone = new T.MeshStandardMaterial({ color: 0xe9bd90, flatShading: true });
   const pebbles = Array.from({ length: 7 }, (_, i) => {
     const pebble = new T.Group();
@@ -103,9 +108,9 @@ export function createRefinements({ planet, universe, stations, pond, grass, pat
       stations.whale.creature.position.x = 0;
       stations.whale.creature.scale.setScalar(1);
     }
-    pathMat.color.set(layers.rock.visible ? 0xffcd79 : 0xb6b38c);
+    pathMat.color.set(layers.rock.visible ? 0xffcd79 : layers.whale.visible ? 0xe0cf9e : 0xb6b38c);
     pathMat.emissive.setHex(0xd38d2f);
-    pathMat.emissiveIntensity = layers.rock.visible ? .48 : 0;
+    pathMat.emissiveIntensity = layers.rock.visible ? .48 : layers.whale.visible ? .20 : 0;
     if (layers.rock.visible) pebbles.forEach((pebble, i) => {
       pebble.position.y = .62 + (reduced ? 0 : Math.abs(Math.sin(timeSince('rock') * 4 - i * .7)) * .65);
     });

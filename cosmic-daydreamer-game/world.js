@@ -1,4 +1,4 @@
-import {createRefinements} from './refinements.js';
+import {createRefinements} from './refinements.js?v=awakening';
 import * as T from './vendor/three.module.min.js';
 import {makeWoodland} from './woodland.js?v=combined1';
 import {createCosmos} from './cosmos.js?v=storybook2';

@@ -1,6 +1,6 @@
 import {initialState,reduceGame,dreams,isExploring,canDiscover} from './state.mjs';
-import {createWorld} from './world.js?v=reference-sky';
-import {discoveries} from './refinements.js';
+import {createWorld} from './world.js?v=awakening';
+import {discoveries} from './refinements.js?v=awakening';
 const refined = document.body.hasAttribute('data-refined');
 import {DreamAudio} from './audio.js';
 const $=id=>document.getElementById(id), audio=new DreamAudio();
@@ -17,7 +17,10 @@ function dispatch(event){const before=state;state=reduceGame(state,event);if(sta
  if(refined){
    const reward=discoveries[event.id];
    nextSurprise=Math.max(nextSurprise,simulationTime+7);
-   toast(`${reward.title}. ${reward.detail}`);
+   if(state.phase==='complete'){
+     $('surprise').classList.remove('visible');
+     announce('Five of five dream fragments. The planet remembers.');
+   }else toast(`${reward.title}. ${reward.detail}`);
  }}if(event.type==='REVEAL'){toast(revealedMessages[event.id]);audio.cue();}render();return true;}
 function render(){const active=isExploring(state),c=chapters[state.stage-1];$('chapter-number').textContent=`CHAPTER 0${state.stage} / 03${state.realm==='dream'?' · DREAM GARDEN':''}`;$('chapter-title').textContent=state.collected.length===5?'The planet remembers':c.title;$('objective').textContent=state.collected.length===5?'The dreams are home. Stay as long as you like.':state.realm==='dream'?'One golden star is hiding among the blue blossoms.':c.objective;$('fragment-count').textContent=`${state.collected.length} / 5`;$('fragment-pips').textContent=Array.from({length:5},(_,i)=>i<state.collected.length?'◆':'◇').join(' ');$('pause').disabled=!active;$('leave').hidden=state.realm!=='dream';$('hint').disabled=!active||state.collected.length===5;$('overlay').hidden=active;
  for(const el of document.querySelectorAll('.hud,.field-note,.bottom-bar,.touch-pad,#world-labels'))el.inert=!active;
@@ -30,9 +33,21 @@ function render(){const active=isExploring(state),c=chapters[state.stage-1];$('c
   document.body.dataset.phase=state.phase;
   const reward=discoveries[state.collected.at(-1)];
   const summary=$('discovery-summary');
-  summary.hidden=!reward||!['transition','complete'].includes(state.phase);
+  summary.hidden=!reward||state.phase!=='transition';
   if(reward) summary.textContent=`${reward.title}. ${reward.detail}`;
-  if(state.phase==='ready') $('overlay-copy').textContent='You are Nova, a tiny traveler on a sleeping planet. Follow the dream labels. Select a dream once to reveal it and again to collect it. Each of the five fragments changes the world.';
+  if(state.phase==='ready') $('overlay-copy').textContent='You are Nova, a curious traveler on a planet that has forgotten how to dream happily. Follow the changes you notice. Select a dream once to reveal it and again to collect its fragment.';
+  if(state.phase==='transition'){
+   $('overlay-copy').textContent=state.stage===1
+    ? 'The cloud became a whale. The first fragment opened flowers by the pool and lit the path to the meadow. Follow the walking pebble and look for a flower that wants to touch the sky.'
+    : 'Three dreams are home. Find the dancing star for the fourth, then follow its constellation to the moon door. The fifth is hidden inside.';
+  }
+  if(state.phase==='complete'){
+   $('overlay-kicker').textContent='MISSION COMPLETE / 5 OF 5 DREAM FRAGMENTS';
+   $('overlay-title').textContent='The Planet Remembers';
+   $('overlay-copy').textContent='Nova returned with the fifth fragment, and the planet woke up. Flowers opened, warm color returned, and the whale stayed. The impossible things you discovered are part of this world now.';
+   $('primary-action').textContent='Keep wandering';
+   $('settings').hidden=true;
+  }
  }
  audio.configure(settings,active);document.body.classList.toggle('reduced',settings.reduced);if(!active){lastFocus=document.activeElement;requestAnimationFrame(()=>$('primary-action').focus());}else if(lastFocus?.isConnected&&!$('overlay').contains(lastFocus))lastFocus.focus();
 }
