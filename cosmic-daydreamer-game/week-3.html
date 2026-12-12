@@ -5,19 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Week 3: Refined Final Interactive Game | Cosmic Daydreamer</title>
 <link rel="stylesheet" href="journey.css?v=3">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"></head>
-<body class="journey-page">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="week-3-design.css">
+</head>
+<body class="journey-page week-three">
 <header class="journey-header"><a href="../index.html#projects">← Portfolio</a><span>Cosmic Daydreamer</span></header>
 <nav class="dream-weeks" aria-label="Cosmic Daydreamer project weeks"><a href="../cosmic-daydreamer/"><span aria-hidden="true">01</span>Week 1: Research and Game Proposal</a><a href="../cosmic-daydreamer-game/"><span aria-hidden="true">02</span>Week 2: Cosmic Daydreamer Prototype</a><a href="../cosmic-daydreamer-game/week-3.html" aria-current="page"><span aria-hidden="true">03</span>Week 3: Refined Final Interactive Game</a></nav>
 <main class="journey-main">
-  <section class="journey-hero">
-    <div>
-      <h1>Week 3: Refined Final Interactive Game</h1>
-      <p>Help Nova collect five dreams on a sleeping planet. Every fragment changes something you can see in the world, from turquoise ripples in the pool to a sky filled with aurora ribbons.</p>
-      <a class="journey-action" href="play-final.html">Play the final game <span aria-hidden="true">↗</span></a>
-      <p class="journey-detail">Three short chapters. Play with a keyboard, mouse, or touch. Sound is optional.</p>
+  <section class="journey-hero" aria-labelledby="week-three-title">
+    <div class="journey-introduction">
+      <p class="journey-kicker">The Planet of Lost Dreams</p>
+      <h1 id="week-three-title"><span>Week 3:</span> Refined Final <span class="title-line">Interactive Game</span></h1>
+      <p>Help Nova collect five lost dreams on a sleeping planet. Every discovery changes the world around him, from the first turquoise ripples to the aurora that crowns the awakened island.</p>
+      <div class="journey-actions">
+        <a class="journey-action" href="play-final.html">Play the final game <span aria-hidden="true">&#8599;</span></a>
+        <a class="journey-action journey-action-secondary" href="#revision">Read the process</a>
+      </div>
+      <p class="journey-detail">Three chapters. Keyboard, mouse, or touch.</p>
     </div>
-    <figure class="journey-preview"><img src="awakened-planet.webp" width="1100" height="691" alt="In-game view of the awakened planet with a turquoise pool, whale, pink flowers, glowing path, and aurora ribbons"><figcaption>The awakened planet after all five discoveries.</figcaption></figure>
+    <figure class="journey-cover-art">
+      <img src="week-3-cover.jpeg" width="1344" height="756" alt="Cosmic Daydreamer illustrated cover. Nova holds a lantern on a rocky ledge overlooking a floating garden planet.">
+    </figure>
   </section>
   <section class="journey-process" aria-labelledby="revision">
     <h2 id="revision">How the planet wakes up</h2>
@@ -32,7 +40,21 @@
     <p>I added a note naming each change and clarified the reveal-then-collect interaction in the opening. Reduced motion keeps the new colors and objects visible with the reward animations held still. The world changing in response to Nova’s discoveries is my take on the Hallucination prompt. The island feels familiar, then starts behaving like a dream.</p>
     <p>Codex assisted with the Three.js effects, browser testing, and page layout. I chose the cozy exploration direction, Nova’s five-dream journey, and the focus on playful responses to discovery. Week 3 builds on the existing game’s procedural artwork and synthesized audio.</p>
     <p>A browser playthrough checked all five discoveries, the moon door, the ending, and restarting from an empty fragment count.</p>
-    <p><a href="./">Play the Week 2 prototype for comparison</a> · <a href="play-final.html">Play the Week 3 final game</a></p>
+    <div class="journey-actions">
+      <a class="journey-action journey-action-secondary" href="./">Play the Week 2 prototype</a>
+      <a class="journey-action" href="play-final.html">Play the Week 3 final game <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </section>
+  <section class="journey-scenes" aria-labelledby="scene-title">
+    <h2 id="scene-title">The planet remembers</h2>
+    <figure>
+      <img src="awakened-planet.webp" width="1100" height="691" loading="lazy" alt="Playable island with the turquoise pool, blooming flowers, glowing path, and sky whale">
+      <figcaption>The awakened island in the game.</figcaption>
+    </figure>
+    <figure>
+      <img src="planet-remembers.webp" width="1672" height="941" loading="lazy" alt="Illustration of Nova gazing at the awakened garden planet beneath an aurora">
+      <figcaption>The illustrated finale after the fifth fragment.</figcaption>
+    </figure>
   </section>
 </main>
 </body>

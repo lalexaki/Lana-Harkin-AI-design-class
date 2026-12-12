@@ -1,0 +1,123 @@
+.week-three {
+  color-scheme: dark;
+  --night: #10142d;
+  --ink: #fff4dc;
+  --gold: #f3d292;
+  --mint: #bde5cf;
+  --rose: #e6becf;
+  --muted: #d9d5e8;
+  --line: #e7d0a742;
+  --display: Georgia, "Times New Roman", serif;
+  --body: "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  font: 1rem/1.65 var(--body);
+  background: linear-gradient(180deg, #10142d56, #10142dec 38rem, #10142d 67rem),
+    #10142d url("gold-nebula-hd.webp") top center / max(100%, 970px) auto no-repeat;
+}
+.week-three .journey-header {
+  background: #10142de8;
+  border-bottom: 1px solid var(--line);
+  padding-block: .75rem;
+}
+.week-three .journey-header span {
+  font: 700 .9rem var(--display);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.week-three .dream-weeks {
+  background: #181d38ed;
+  color: var(--muted);
+  border-color: var(--line);
+  font-family: var(--body);
+}
+.week-three .dream-weeks a { color: inherit; }
+.week-three .dream-weeks a:is(:hover, [aria-current]) { color: var(--ink); background: #f3d29219; }
+.week-three .dream-weeks a span { border-color: #f3d29275; color: var(--gold); }
+.week-three .dream-weeks [aria-current] span { background: var(--gold); color: var(--night); }
+.week-three .journey-main { width: min(82rem, calc(100% - clamp(2rem, 9vw, 8rem))); }
+.week-three .journey-hero { grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); gap: clamp(2rem, 5vw, 5rem); }
+.week-three .journey-introduction {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-left: 1px solid var(--line);
+  background: linear-gradient(90deg, #10142df5, #10142d9c 76%, #10142d42);
+  border-radius: .4rem;
+}
+.week-three .journey-kicker { margin: 0 0 .8rem; color: var(--gold); font: 600 .82rem/1.4 var(--body); letter-spacing: .2em; text-transform: uppercase; }
+.week-three .journey-kicker::before { content: "✧"; margin-right: .6rem; }
+.week-three :is(h1, h2, .dream-rewards strong) {
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .015em;
+}
+.week-three .journey-hero h1 { font-size: clamp(2rem, 3.35vw, 3.8rem); line-height: 1.03; }
+.week-three h1 span:first-child {
+  display: block;
+  margin-bottom: .55rem;
+  color: var(--rose);
+  font: 700 .87rem var(--body);
+  letter-spacing: .14em;
+}
+.week-three .title-line { display: block; }
+.week-three .journey-introduction > p:not(.journey-kicker) { max-width: 43ch; }
+.week-three .journey-detail, .week-three figcaption { color: var(--muted); font-size: .85rem; }
+.week-three .journey-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.week-three .journey-action {
+  display: inline-flex;
+  align-items: center;
+  padding: .65rem 1.15rem;
+  border: 1px solid var(--gold);
+  border-radius: 99rem;
+  color: #191c34;
+  background: var(--gold);
+  text-decoration: none;
+  font: 700 .92rem/1.4 var(--body);
+}
+.week-three .journey-action:hover { background: #fff1c6; }
+.week-three .journey-action-secondary { color: var(--ink); background: #181e39; border-color: var(--line); }
+.week-three .journey-action-secondary:hover { background: #343956; border-color: var(--mint); }
+.week-three .journey-cover-art { margin: 0; }
+.week-three .journey-cover-art img,
+.week-three .journey-scenes img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 20px 58px #080c23a0;
+}
+.week-three .journey-process { background: #1b213cec; border-color: var(--line); }
+.week-three :is(.journey-process, .journey-scenes) h2 {
+  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+.week-three :is(.journey-process, .journey-scenes) h2::before {
+  content: "✧";
+  color: var(--gold);
+  margin-right: .48em;
+  font-size: .72em;
+}
+.week-three .dream-rewards { counter-reset: fragments; }
+.week-three .dream-rewards li { counter-increment: fragments; background: #111831; padding: 1rem; }
+.week-three .dream-rewards li::before {
+  content: "◇ " counter(fragments, decimal-leading-zero);
+  display: block;
+  margin-bottom: .62rem;
+  color: var(--gold);
+  font-size: .72rem;
+  letter-spacing: .14em;
+}
+.week-three .dream-rewards strong { font-size: .93rem; line-height: 1.25; }
+.week-three .dream-rewards span { color: var(--muted); }
+.week-three .journey-scenes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding-block: 0 3rem; }
+.week-three .journey-scenes h2 { grid-column: 1 / -1; margin-bottom: 0; }
+.week-three .journey-scenes figure { margin: 0; min-width: 0; }
+.week-three .journey-scenes img { aspect-ratio: 16 / 10; object-fit: cover; }
+.week-three .journey-scenes figcaption { margin-top: .55rem; }
+@media (max-width: 800px) {
+  .week-three .journey-hero, .week-three .journey-scenes { grid-template-columns: minmax(0, 1fr); }
+  .week-three .journey-cover-art { grid-row: 1; }
+}
