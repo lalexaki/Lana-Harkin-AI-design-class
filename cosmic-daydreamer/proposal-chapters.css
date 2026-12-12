@@ -19,13 +19,13 @@
     width: 100%;
     aspect-ratio: 1;
     border-radius: .65rem;
-    background: #14192b url("assets/chapter-reference.png") var(--chapter-x) 47.6% / 652.05% 265.2% no-repeat;
+    background: #14192b var(--chapter-image) center / cover no-repeat;
   }
-  .chapter-art[data-chapter="0"] { --chapter-x: 5.83%; }
-  .chapter-art[data-chapter="1"] { --chapter-x: 28.06%; }
-  .chapter-art[data-chapter="2"] { --chapter-x: 50.45%; }
-  .chapter-art[data-chapter="3"] { --chapter-x: 72.62%; }
-  .chapter-art[data-chapter="4"] { --chapter-x: 94.91%; }
+  .chapter-art[data-chapter="0"] { --chapter-image: url("assets/chapter-arrival.webp"); }
+  .chapter-art[data-chapter="1"] { --chapter-image: url("assets/chapter-cloud.webp"); }
+  .chapter-art[data-chapter="2"] { --chapter-image: url("assets/chapter-meadow.webp"); }
+  .chapter-art[data-chapter="3"] { --chapter-image: url("assets/chapter-doorway.webp"); }
+  .chapter-art[data-chapter="4"] { --chapter-image: url("assets/chapter-awakening.webp"); }
   #journey #scene-img { max-width: 100%; width: auto; flex: 1; aspect-ratio: 1; }
   #journey #scene-img[data-chapter="0"] {
     aspect-ratio: 1230 / 700;
